@@ -46,7 +46,9 @@ Nguồn: [`colab-dev-verified.json`](colab-dev-verified.json) (SHA-256 `3d831dd1
 - **Tiện nghi đột phá (`Prod = -4.5955`):** giảm **60,3%** phạt tiện nghi so với R053 (`-11.58`), giảm **57,5%** so với B0 (`-10.82`) và giảm **69,0%** so với Responsive (`-14.80`), trong khi giữ nguyên mức `Energy` (`1092.37` vs `1092.17`) và `Carbon` (`1559.81` vs `1559.83`) của R053.
 - **Tốc độ chạy thực tế:** tổng runtime 4 ca của R056 là **`3.503,7 s`**, **nhanh hơn 35% so với R053 (`5.423,4 s`)**, nhanh hơn cả Responsive (`3.793,9 s`) và B0 (`5.315,6 s`).
 
-## Tiêu chí nghiệm thu trước khi nộp Kaggle
+## Kết quả Kaggle Public LB (`team_reported`, 12/12/2026)
 
-- Đã vượt xuất sắc cổng `development` (`+0,773%` vs R053, `+3,361%` vs B0, `0` contradictions).
-- Tiếp tục chạy đối đầu trực tiếp **R056 vs R053** trên `confirmation` 10 ca giữ riêng (`building_train_7`/`_8`) để xác nhận sức khái quát chéo tòa nhà trước khi chốt nộp Kaggle (hoặc nộp ngay song song).
+Nguồn: [`public-score.json`](public-score.json) (ảnh chụp Kaggle Submissions, `ResponsiveMLArcticDenoisedPolicy - R056`).
+
+- **Kaggle Public Score:** **`0.00925`** — cải thiện `-0.00028` (**`+2,94%`**) so với B0 (`0.00953`), `-0.00014` (**`+1,49%`**) so với Responsive (`0.00939`), `-0.00006` so với R051 (`0.00931`), và tốt hơn R054 (`0.00926`, `-0.00001`).
+- **So với mốc tốt nhất nhánh ML (R053 `0.00922`):** kém `+0.00003` (`-0,33%`) dù vượt R053 `+0,773%` trên 4 ca development và giảm 60,3% phạt tiện nghi (`-11.58 → -4.60`). Nguyên nhân chính: việc siết khiên kép gốc+khử nhiễu trên mọi khí hậu + bỏ Stage-2 + co biên `count <= 10` làm giảm một phần tỷ lệ thu hồi năng lượng ở các tòa nhà ôn hòa/nóng ít nhiễu trên tập test ẩn so với R053, trong khi R053 giữ điểm cân bằng năng lượng–tiện nghi tốt nhất trên tập public test (`0.00922`).
